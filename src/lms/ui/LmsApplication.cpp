@@ -407,15 +407,35 @@ namespace lms::ui
         declareJavaScriptFunction("updateActiveNav",
                                   R"(function(current) {
     const menuItems = document.querySelectorAll('.nav-item a[href]:not([href=""])');
+    let activeLabel = "One Music";
+    let navigationPath = current;
+    if (current.startsWith("/release/"))
+        navigationPath = "/releases";
+    else if (current.startsWith("/artist/"))
+        navigationPath = "/artists";
+    else if (current.startsWith("/tracklist/"))
+        navigationPath = "/tracklists";
+    else if (current === "/playqueue") {
+        const queueButton = document.querySelector('.Lms-player-queue');
+        activeLabel = queueButton?.getAttribute('aria-label') || activeLabel;
+    }
     for (const menuItem of menuItems) {
-        if (menuItem.getAttribute("href") === current) {
+        const href = menuItem.getAttribute("href");
+        const isActive = href === navigationPath || (href !== "/" && navigationPath.startsWith(href + "/"));
+        if (isActive) {
             menuItem.classList.add('active');
+            menuItem.setAttribute('aria-current', 'page');
+            activeLabel = menuItem.innerText.trim();
         }
         else {
             menuItem.classList.remove('active');
+            menuItem.removeAttribute('aria-current');
         }
 
     }
+    const heading = document.querySelector('.Lms-page-heading');
+    if (heading)
+        heading.textContent = activeLabel;
 })");
 
         Wt::WTemplate* main{ root()->addWidget(std::make_unique<Wt::WTemplate>(Wt::WString::tr("Lms.main.template"))) };
@@ -423,6 +443,7 @@ namespace lms::ui
 
         Template* navbar{ main->bindNew<Template>("navbar", Wt::WString::tr("Lms.main.template.navbar")) };
         navbar->addFunction("tr", &Wt::WTemplate::Functions::tr);
+        Filters* filters{ main->bindNew<Filters>("filters") };
 
         _notificationContainer = main->bindNew<NotificationContainer>("notifications");
         _modalManager = main->bindNew<ModalManager>("modal");
@@ -430,13 +451,20 @@ namespace lms::ui
         // MediaPlayer
         _mediaPlayer = main->bindNew<MediaPlayer>("player");
 
-        navbar->bindNew<Wt::WAnchor>("title", Wt::WLink{ Wt::LinkType::InternalPath, defaultPath }, "LMS");
-        navbar->bindNew<Wt::WAnchor>("artists", Wt::WLink{ Wt::LinkType::InternalPath, "/artists" }, Wt::WString::tr("Lms.Explore.artists"));
-        navbar->bindNew<Wt::WAnchor>("releases", Wt::WLink{ Wt::LinkType::InternalPath, "/releases" }, Wt::WString::tr("Lms.Explore.releases"));
-        navbar->bindNew<Wt::WAnchor>("tracks", Wt::WLink{ Wt::LinkType::InternalPath, "/tracks" }, Wt::WString::tr("Lms.Explore.tracks"));
-        navbar->bindNew<Wt::WAnchor>("tracklists", Wt::WLink{ Wt::LinkType::InternalPath, "/tracklists" }, Wt::WString::tr("Lms.Explore.tracklists"));
+        auto* brand{ navbar->bindNew<Wt::WAnchor>("title", Wt::WLink{ Wt::LinkType::InternalPath, defaultPath }) };
+        brand->setTextFormat(Wt::TextFormat::UnsafeXHTML);
+        brand->setText("<img class=\"Lms-brand-light\" src=\"" + resolveRelativeUrl("images/one-music-light.svg") + "\" alt=\"One Music\"><img class=\"Lms-brand-dark\" src=\"" + resolveRelativeUrl("images/one-music-dark.svg") + "\" alt=\"\">");
+        brand->setStyleClass("navbar-brand Lms-brand-link");
+        brand->setAttributeValue("aria-label", "One Music");
 
-        Filters* filters{ navbar->bindNew<Filters>("filters") };
+        auto* releasesLink{ navbar->bindNew<Wt::WAnchor>("releases", Wt::WLink{ Wt::LinkType::InternalPath, "/releases" }, Wt::WString::tr("Lms.Explore.releases")) };
+        releasesLink->addStyleClass("Lms-nav-albums");
+        auto* artistsLink{ navbar->bindNew<Wt::WAnchor>("artists", Wt::WLink{ Wt::LinkType::InternalPath, "/artists" }, Wt::WString::tr("Lms.Explore.artists")) };
+        artistsLink->addStyleClass("Lms-nav-artists");
+        auto* tracksLink{ navbar->bindNew<Wt::WAnchor>("tracks", Wt::WLink{ Wt::LinkType::InternalPath, "/tracks" }, Wt::WString::tr("Lms.Explore.tracks")) };
+        tracksLink->addStyleClass("Lms-nav-tracks");
+        auto* tracklistsLink{ navbar->bindNew<Wt::WAnchor>("tracklists", Wt::WLink{ Wt::LinkType::InternalPath, "/tracklists" }, Wt::WString::tr("Lms.Explore.tracklists")) };
+        tracklistsLink->addStyleClass("Lms-nav-playlists");
         navbar->bindString("username", std::string{ getUserLoginName() }, Wt::TextFormat::Plain);
 
         navbar->bindNew<Wt::WAnchor>("settings-ui", Wt::WLink{ Wt::LinkType::InternalPath, "/settings/ui" }, Wt::WString::tr("Lms.Settings.menu-ui"));

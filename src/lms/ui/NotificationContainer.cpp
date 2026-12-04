@@ -45,16 +45,13 @@ namespace lms::ui
         switch (type)
         {
         case notification::Type::Info:
-            bindString("bg-color", "bg-primary");
-            bindString("text-color", "white");
+            bindString("status-class", "Lms-status-info");
             break;
         case notification::Type::Warning:
-            bindString("bg-color", "bg-warning");
-            bindString("text-color", "dark");
+            bindString("status-class", "Lms-status-warning");
             break;
         case notification::Type::Danger:
-            bindString("bg-color", "bg-danger");
-            bindString("text-color", "white");
+            bindString("status-class", "Lms-status-error");
             break;
         }
 

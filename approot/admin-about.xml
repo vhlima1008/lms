@@ -23,7 +23,7 @@
 								${tr:Lms.Admin.About.homepage}
 							</div>
 							<div class="col">
-								<a href="${homepage-link}" target="_blank" class="dropdown-item link-success">${homepage-link}</a>
+								<a href="${homepage-link}" target="_blank" class="dropdown-item">${homepage-link}</a>
 							</div>
 						</div>
 					</div>

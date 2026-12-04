@@ -78,7 +78,7 @@ namespace lms::ui
         oss << "(function(){"
             << " var v = localStorage.getItem('" << keyEscaped << "');"
             << _itemLoaded.createCall({ std::to_string(requestId), "v !== null", "v || ''" })
-            << "})()";
+            << "})();";
 
         LMS_LOG(UI, DEBUG, "Running js = '" << oss.str() << "'");
         _app.doJavaScript(oss.str());

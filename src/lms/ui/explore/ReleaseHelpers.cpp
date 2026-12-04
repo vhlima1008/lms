@@ -61,7 +61,7 @@ namespace lms::ui::releaseListHelpers
             utils::ArtistDisplayInfo artistDisplayInfo{ utils::computeArtistDisplayInfo(release) };
 
             entry->setCondition("if-has-artist", true);
-            entry->bindWidget("artist-name", utils::createArtistsAnchors(artistDisplayInfo, "link-secondary"));
+            entry->bindWidget("artist-name", utils::createArtistsAnchors(artistDisplayInfo, "Lms-metadata"));
         }
 
         if (options.contains(DisplayOptions::ShowYearAndOriginalYear))

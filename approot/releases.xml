@@ -22,12 +22,12 @@
 </message>
 
 <message id="Lms.Explore.Releases.template.entry-grid">
-	<div class="col h-100 Lms-bg-dark-hover rounded">
+	<div class="col h-100 Lms-surface-hover rounded">
 		<div class="p-2">
 			<div class="Lms-responsive-square Lms-cover-container mb-1">
 				${cover class="shadow-sm"}
 			</div>
-			${release-name class="Lms-multiline-clamp text-decoration-none link-success"}
+			${release-name class="Lms-multiline-clamp text-decoration-none Lms-content-title"}
 			${<if-has-artist>}${artist-name class="Lms-multiline-clamp"}${</if-has-artist>}
 			${<if-has-year>}<div class="small text-muted">${year}</div>${</if-has-year>}
 		</div>
@@ -35,7 +35,7 @@
 </message>
 
 <message id="Lms.Explore.Releases.template.container">
-	${elements class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 gx-2 gy-4"}
+	${elements class="row Lms-library-grid"}
 	${loading-indicator}
 </message>
 

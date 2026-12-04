@@ -230,6 +230,7 @@ namespace lms::ui
         _playQueue = bindNew<Wt::WPushButton>("playqueue-btn", Wt::WString::tr("Lms.MediaPlayer.template.playqueue-btn").arg(0), Wt::TextFormat::XHTML);
         _playQueue->setLink(Wt::WLink{ Wt::LinkType::InternalPath, "/playqueue" });
         _playQueue->setToolTip(tr("Lms.PlayQueue.playqueue"));
+        _playQueue->setAttributeValue("aria-label", tr("Lms.PlayQueue.playqueue").toUTF8());
 
         {
             Settings defaultSettings;

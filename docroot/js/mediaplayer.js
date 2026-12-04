@@ -52,6 +52,7 @@ class LMSMediaPlayer {
 		this.#audioCtx = null;
 
 		this.#elems.audio = document.getElementById("lms-mp-audio");
+		this.#elems.artwork = document.getElementById("lms-mp-artwork");
 		this.#elems.playpause = document.getElementById("lms-mp-playpause");
 		this.#elems.previous = document.getElementById("lms-mp-previous");
 		this.#elems.next = document.getElementById("lms-mp-next");
@@ -466,6 +467,8 @@ class LMSMediaPlayer {
 
 	loadTrack(params, autoplay) {
 		this.#resetTimer();
+		if (this.#elems.artwork && params.artwork?.length)
+			this.#elems.artwork.src = params.artwork[0].src;
 
 		this.#trackId = params.trackId;
 		this.#duration = params.duration;
