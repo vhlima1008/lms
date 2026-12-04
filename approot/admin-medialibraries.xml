@@ -8,7 +8,7 @@
 </message>
 
 <message id="Lms.Admin.MediaLibraries.template.entry">
-	<div class="d-flex align-items-center Lms-bg-dark-hover">
+	<div class="d-flex align-items-center Lms-surface-hover">
 		<div class="row align-items-center flex-fill">
 			<div class="col-12 col-md-4">
 				<div class="p-2">

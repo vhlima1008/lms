@@ -24,14 +24,14 @@
 			${shuffle-btn class="btn btn-secondary"}
 		</div>
 		<div class="d-inline-block me-2" title="${tr:Lms.PlayQueue.clear}">
-			${clear-btn class="btn btn-warning"}
+			${clear-btn class="btn btn-danger"}
 		</div>
 	</div>
 	${entries}
 </message>
 
 <message id="Lms.PlayQueue.template.entry-container">
-	${elements class="Lms-row-container"}
+	${elements class="Lms-row-container Lms-queue"}
 	${loading-indicator}
 </message>
 
@@ -43,7 +43,7 @@
 		<div class="row align-items-center flex-fill">
 			<div class="col-12 col-md-6 col-lg-4">
 				<div class="p-2">
-					<div class="d-block text-break">${name}</div>
+					<div class="d-block text-break Lms-track-title">${name}</div>
 					${<if-has-artists>}${artists class="d-block d-md-none text-break"}${</if-has-artists>}
 					${<if-has-work>}<div class="text-muted small ms-2 text-break">${work}</div>${</if-has-work>}
 				</div>
@@ -52,7 +52,7 @@
 				${<if-has-artists>}${artists-md class="d-none d-md-block text-break"}${</if-has-artists>}
 			</div>
 			<div class="col-lg-4">
-				${<if-has-release>}${release class="d-none d-lg-inline text-decoration-none link-success text-break"}${</if-has-release>}
+				${<if-has-release>}${release class="d-none d-lg-inline text-decoration-none Lms-metadata text-break"}${</if-has-release>}
 			</div>
 		</div>
 		<div class="p-2 d-none d-sm-block text-muted text-center Lms-tracks-entry-duration">

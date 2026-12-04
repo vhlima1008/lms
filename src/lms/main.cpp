@@ -218,13 +218,6 @@ namespace lms
                 pt.add_child("server.application-settings.head-matter.meta", viewport);
             }
             {
-                boost::property_tree::ptree themeColor;
-                themeColor.put("<xmlattr>.name", "theme-color");
-                themeColor.put("<xmlattr>.content", "#303030");
-                pt.add_child("server.application-settings.head-matter.meta", themeColor);
-            }
-
-            {
                 std::ofstream oss{ wtConfigPath, std::ios::out };
                 if (!oss)
                     throw core::LmsException{ "Can't open '" + wtConfigPath.string() + "' for writing!" };

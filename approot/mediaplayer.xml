@@ -8,7 +8,7 @@
 	<div class="container" role="region" aria-label="${tr:Lms.Player.now-playing}">
 		<div class="p-1 my-1 position-relative">
 			<input id="lms-mp-seek" class="Lms-player-seek-common Lms-player-seek" type="range" min="0" max="100" step="1" value="0" aria-label="${tr:Lms.Player.seek}"/>
-			<div class="progress Lms-player-seek-common bg-secondary rounded">
+			<div class="progress Lms-player-seek-common rounded">
 				<div id="lms-mp-progress" class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
 			</div>
 		</div>
@@ -31,7 +31,7 @@
 				${artist class="d-inline text-decoration-none text-truncate"}
 				<span class="d-none d-md-inline">
 					${separator}
-					${release class="text-decoration-none text-truncate link-success"}
+					${release class="text-decoration-none text-truncate Lms-metadata"}
 				</span>
 				</span>
 			</div>
@@ -40,7 +40,7 @@
 				<span id="lms-mp-curtime">--</span> / <span id="lms-mp-duration">--</span>
 			</div>
 			<div class="p-2 d-none d-md-flex align-items-center Lms-player-volume-container">
-				<i id="lms-mp-volume" class="fa fa-fw fa-volume-up link-primary me-1"></i>
+				<i id="lms-mp-volume" class="fa fa-fw fa-volume-up Lms-volume-icon me-1"></i>
 				<input id ="lms-mp-volume-slider" class="form-range" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="${tr:Lms.Player.volume}"/>
 			</div>
 			<div class="py-2 ps-2">

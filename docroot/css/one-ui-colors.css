@@ -1,0 +1,400 @@
+/* One UI color foundation. Bootstrap/Solar still supplies component geometry. */
+:root {
+	--lms-blue: #0381FE;
+	--lms-blue-activated: #3E91FF;
+	--lms-primary: var(--lms-blue);
+	--lms-control-activated: var(--lms-blue-activated);
+	--lms-success: #0DBA74;
+	--lms-error: #F20D48;
+	--lms-warning: #FF7629;
+	--lms-notification: var(--lms-warning);
+	--lms-information: var(--lms-primary);
+	--lms-on-status: #000000;
+	/* Bootstrap embeds control shapes as SVG images. */
+	--lms-switch-thumb-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+:root, [data-bs-theme="light"] {
+	color-scheme: light;
+	--lms-primary-dark: #0072DE;
+	--lms-background: #F2F2F2;
+	--lms-surface: #FFFFFF;
+	--lms-surface-secondary: #F8F8F8;
+	--lms-surface-elevated: var(--lms-surface);
+	--lms-text-primary: #171717;
+	--lms-text-secondary: #626262;
+	--lms-text-tertiary: #606060;
+	--lms-text-disabled: #ABABAB;
+	--lms-icon-primary: #252525;
+	--lms-icon-secondary: #6E6E6E;
+	--lms-border: #D9D9D9;
+	--lms-divider: #E5E5E5;
+	--lms-control-inactive: #767676;
+	--lms-control-disabled: #D6D6D6;
+	--lms-surface-selected: #E0EFFF;
+	--lms-surface-hover: #EAEAEA;
+	--lms-surface-pressed: #DDDDDD;
+	--lms-slider-track: #EDEDED;
+	--lms-focus-ring: var(--lms-primary-dark);
+	--lms-on-primary: var(--lms-surface);
+	--lms-overlay: #00000066;
+	--lms-artwork-placeholder: var(--lms-divider);
+	--lms-skeleton-base: var(--lms-divider);
+	--lms-skeleton-highlight: #F5F5F5;
+	--lms-scrollbar: #858585;
+	--lms-shadow: #0000001A;
+	--lms-success-surface: #E4F7ED;
+	--lms-error-surface: #FDE8ED;
+	--lms-warning-surface: #FFF0E5;
+	--lms-information-surface: var(--lms-surface-selected);
+	--lms-success-text: #087A48;
+	--lms-error-text: #B90A36;
+	--lms-warning-text: #995000;
+	--lms-information-text: #0065C4;
+	--lms-accent-text: var(--lms-information-text);
+	--lms-selected-text: var(--lms-information-text);
+	--lms-activation-edge: var(--lms-accent-text);
+	--lms-on-activated: var(--lms-text-primary);
+	--lms-close-icon-filter: invert(1);
+	--lms-switch-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%23000000'/%3E%3C/svg%3E");
+	--lms-button-state-tone: var(--lms-on-status);
+}
+
+[data-bs-theme="dark"] {
+	color-scheme: dark;
+	--lms-primary-dark: var(--lms-blue-activated);
+	--lms-background: #000000;
+	--lms-surface: #171717;
+	--lms-surface-secondary: #212121;
+	--lms-surface-elevated: #292929;
+	--lms-text-primary: #F5F5F5;
+	--lms-text-secondary: #B3B3B3;
+	--lms-text-tertiary: var(--lms-icon-secondary);
+	--lms-text-disabled: #606060;
+	--lms-icon-primary: var(--lms-text-primary);
+	--lms-icon-secondary: #A3A3A3;
+	--lms-border: #383838;
+	--lms-divider: #303030;
+	--lms-control-inactive: #858585;
+	--lms-control-disabled: var(--lms-border);
+	--lms-surface-selected: #142D4D;
+	--lms-surface-hover: #262626;
+	--lms-surface-pressed: #333333;
+	--lms-slider-track: var(--lms-divider);
+	--lms-focus-ring: var(--lms-control-activated);
+	--lms-on-primary: #101010;
+	--lms-overlay: #00000099;
+	--lms-artwork-placeholder: var(--lms-surface-elevated);
+	--lms-skeleton-base: var(--lms-surface-secondary);
+	--lms-skeleton-highlight: var(--lms-divider);
+	--lms-scrollbar: #626262;
+	--lms-shadow: #00000040;
+	--lms-success-surface: #102D22;
+	--lms-error-surface: #38141E;
+	--lms-warning-surface: #362416;
+	--lms-information-surface: var(--lms-surface-selected);
+	--lms-success-text: #54DCA0;
+	--lms-error-text: #FF7295;
+	--lms-warning-text: #FFAC70;
+	--lms-information-text: #80B8FF;
+	--lms-accent-text: var(--lms-primary-dark);
+	--lms-selected-text: var(--lms-information-text);
+	--lms-activation-edge: var(--lms-control-activated);
+	--lms-on-activated: var(--lms-on-primary);
+	--lms-close-icon-filter: none;
+	--lms-switch-thumb: var(--lms-switch-thumb-light);
+	--lms-button-state-tone: var(--lms-text-primary);
+}
+
+/* Bootstrap color variables shared by server-rendered widgets and templates. */
+:root[data-bs-theme], :root {
+	--bs-body-bg: var(--lms-background);
+	--bs-body-color: var(--lms-text-primary);
+	--bs-emphasis-color: var(--lms-text-primary);
+	--bs-secondary-color: var(--lms-text-secondary);
+	--bs-tertiary-color: var(--lms-text-tertiary);
+	--bs-secondary-bg: var(--lms-surface-secondary);
+	--bs-tertiary-bg: var(--lms-surface-elevated);
+	--bs-border-color: var(--lms-border);
+	--bs-border-color-translucent: var(--lms-divider);
+	--bs-link-color: var(--lms-accent-text);
+	--bs-link-hover-color: var(--lms-information-text);
+	--bs-primary: var(--lms-primary-dark);
+	--bs-success: var(--lms-success);
+	--bs-danger: var(--lms-error);
+	--bs-warning: var(--lms-warning);
+	--bs-info: var(--lms-information);
+	--bs-form-valid-color: var(--lms-success-text);
+	--bs-form-valid-border-color: var(--lms-success-text);
+	--bs-form-invalid-color: var(--lms-error-text);
+	--bs-form-invalid-border-color: var(--lms-error-text);
+	--bs-box-shadow: 0 .5rem 1rem var(--lms-shadow);
+	--bs-box-shadow-sm: 0 .125rem .25rem var(--lms-shadow);
+	--bs-box-shadow-lg: 0 1rem 3rem var(--lms-shadow);
+	scrollbar-color: var(--lms-scrollbar) var(--lms-background);
+}
+
+a { color: var(--lms-accent-text); }
+a:hover { color: var(--lms-information-text); }
+.Lms-metadata { color: var(--lms-text-secondary); }
+.Lms-content-title { color: var(--lms-text-primary); }
+
+.text-muted { color: var(--lms-text-secondary) !important; }
+.form-text, .dropdown-header { color: var(--lms-text-tertiary); }
+.Lms-player, .navbar, .Lms-queue { background-color: var(--lms-surface); }
+.card {
+	--bs-card-bg: var(--lms-surface);
+	--bs-card-border-color: var(--lms-border);
+	--bs-card-cap-bg: var(--lms-surface-secondary);
+}
+.modal {
+	--bs-modal-bg: var(--lms-surface-elevated);
+	--bs-modal-color: var(--lms-text-primary);
+	--bs-modal-border-color: var(--lms-border);
+	--bs-modal-header-border-color: var(--lms-divider);
+	--bs-modal-footer-border-color: var(--lms-divider);
+}
+.popover {
+	--bs-popover-bg: var(--lms-surface-elevated);
+	--bs-popover-border-color: var(--lms-border);
+	--bs-popover-header-bg: var(--lms-surface-secondary);
+}
+.modal-backdrop { --bs-backdrop-bg: var(--lms-overlay); --bs-backdrop-opacity: 1; }
+.tooltip { --bs-tooltip-bg: var(--lms-text-primary); --bs-tooltip-color: var(--lms-background); }
+.btn-close {
+	--bs-btn-close-white-filter: var(--lms-close-icon-filter);
+	filter: var(--lms-close-icon-filter);
+}
+
+.navbar {
+	--bs-navbar-color: var(--lms-text-secondary);
+	--bs-navbar-hover-color: var(--lms-text-primary);
+	--bs-navbar-active-color: var(--lms-accent-text);
+	--bs-navbar-disabled-color: var(--lms-text-disabled);
+	--bs-navbar-brand-color: var(--lms-text-primary);
+	--bs-navbar-brand-hover-color: var(--lms-text-primary);
+	--bs-navbar-toggler-border-color: var(--lms-control-inactive);
+}
+.navbar-toggler-icon {
+	background-image: none;
+	background-color: var(--lms-icon-primary);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='black' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+@media (forced-colors: active) {
+	.navbar-toggler-icon {
+		forced-color-adjust: none;
+		background-color: ButtonText;
+	}
+}
+.navbar-nav .nav-link:hover { background-color: var(--lms-surface-hover); }
+.navbar-nav .nav-link.active {
+	color: var(--lms-selected-text);
+	background-color: var(--lms-surface-selected);
+	text-decoration: underline;
+}
+.nav-tabs {
+	--bs-nav-tabs-border-color: var(--lms-divider);
+	--bs-nav-tabs-link-hover-border-color: var(--lms-border);
+	--bs-nav-tabs-link-active-color: var(--lms-selected-text);
+	--bs-nav-tabs-link-active-bg: var(--lms-surface-selected);
+	--bs-nav-tabs-link-active-border-color: var(--lms-border);
+}
+.nav-pills {
+	--bs-nav-pills-link-active-color: var(--lms-selected-text);
+	--bs-nav-pills-link-active-bg: var(--lms-surface-selected);
+}
+.dropdown-menu {
+	--bs-dropdown-bg: var(--lms-surface-elevated);
+	--bs-dropdown-divider-bg: var(--lms-divider);
+	--bs-dropdown-link-color: var(--lms-text-primary);
+	--bs-dropdown-link-hover-color: var(--lms-text-primary);
+	--bs-dropdown-link-hover-bg: var(--lms-surface-hover);
+	--bs-dropdown-link-active-color: var(--lms-selected-text);
+	--bs-dropdown-link-active-bg: var(--lms-surface-selected);
+	--bs-dropdown-link-disabled-color: var(--lms-text-disabled);
+}
+.dropdown-item.active { text-decoration: underline; }
+.dropdown-item:active {
+	color: var(--lms-text-primary);
+	background-color: var(--lms-surface-pressed);
+}
+
+.btn {
+	--bs-btn-color: var(--lms-text-primary);
+	--bs-btn-hover-color: var(--bs-btn-color);
+	--bs-btn-hover-bg: var(--lms-surface-hover);
+	--bs-btn-hover-border-color: var(--bs-btn-border-color);
+	--bs-btn-active-color: var(--bs-btn-color);
+	--bs-btn-active-bg: var(--lms-surface-pressed);
+	--bs-btn-active-border-color: var(--bs-btn-border-color);
+	--bs-btn-disabled-color: var(--lms-text-disabled);
+	--bs-btn-disabled-bg: var(--lms-control-disabled);
+	--bs-btn-disabled-border-color: var(--lms-control-disabled);
+	--bs-btn-disabled-opacity: 1;
+}
+.btn-primary { --lms-button-fill: var(--lms-primary-dark); --bs-btn-color: var(--lms-on-primary); }
+.btn-secondary { --lms-button-fill: var(--lms-surface-secondary); --bs-btn-border-color: var(--lms-control-inactive); }
+.btn-danger { --lms-button-fill: var(--lms-error); --bs-btn-color: var(--lms-on-status); }
+.btn-success { --lms-button-fill: var(--lms-success); --bs-btn-color: var(--lms-on-status); }
+.btn-warning { --lms-button-fill: var(--lms-warning); --bs-btn-color: var(--lms-on-status); }
+:is(.btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-warning) {
+	--bs-btn-bg: var(--lms-button-fill);
+	background-color: var(--bs-btn-bg);
+}
+:is(.btn-primary, .btn-danger, .btn-success, .btn-warning) {
+	--bs-btn-border-color: var(--lms-button-fill);
+	--bs-btn-hover-bg: color-mix(in srgb, var(--lms-button-fill) 88%, var(--lms-button-state-tone));
+	--bs-btn-active-bg: color-mix(in srgb, var(--lms-button-fill) 78%, var(--lms-button-state-tone));
+}
+.btn-danger {
+	--bs-btn-hover-bg: var(--lms-error-surface);
+	--bs-btn-active-bg: var(--lms-error-surface);
+	--bs-btn-hover-color: var(--lms-error-text);
+	--bs-btn-active-color: var(--lms-error-text);
+}
+.btn-outline-primary {
+	--bs-btn-color: var(--lms-accent-text);
+	--bs-btn-active-color: var(--lms-text-primary);
+}
+#lms-mp-previous, #lms-mp-next {
+	--bs-btn-color: var(--lms-icon-primary);
+}
+.btn-outline-secondary { --bs-btn-color: var(--lms-icon-secondary); }
+.btn-outline-info { --bs-btn-color: var(--lms-text-secondary); }
+.btn-outline-danger { --bs-btn-color: var(--lms-error-text); }
+.btn-outline-warning { --bs-btn-color: var(--lms-warning-text); }
+:is(.btn-outline-primary, .btn-outline-secondary, .btn-outline-info, .btn-outline-danger, .btn-outline-warning) {
+	--bs-btn-border-color: var(--lms-control-inactive);
+}
+.btn-check:checked + .btn {
+	--bs-btn-active-color: var(--lms-on-activated);
+	--bs-btn-active-bg: var(--lms-control-activated);
+	--bs-btn-active-border-color: var(--lms-activation-edge);
+	text-decoration: underline;
+}
+.btn:not(:disabled):has(.fa-star) { color: var(--lms-accent-text); }
+
+.form-control, .form-select, .form-control:focus {
+	color: var(--lms-text-primary);
+	background-color: var(--lms-surface);
+	border-color: var(--lms-control-inactive);
+}
+[data-bs-theme="light"] .form-select, :root:not([data-bs-theme]) .form-select {
+	--bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23252525' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+.form-control::placeholder { color: var(--lms-text-tertiary); }
+.form-control:disabled, .form-select:disabled {
+	color: var(--lms-text-disabled);
+	background-color: var(--lms-control-disabled);
+	border-color: var(--lms-border);
+}
+.form-check-input {
+	--bs-form-check-bg: var(--lms-surface);
+	border-color: var(--lms-control-inactive);
+}
+.form-check-input:is(:checked, [type=checkbox]:indeterminate) {
+	background-color: var(--lms-control-activated);
+	border-color: var(--lms-activation-edge);
+}
+.form-check-input:disabled {
+	background-color: var(--lms-control-disabled);
+	border-color: var(--lms-border);
+	opacity: 1;
+}
+.form-check-input:disabled ~ .form-check-label,
+label:has(.form-check-input:disabled) {
+	color: var(--lms-text-disabled);
+	opacity: 1;
+}
+:root[data-bs-theme] .form-switch .form-check-input {
+	background-image: var(--lms-switch-thumb);
+}
+:root[data-bs-theme] .form-switch .form-check-input:checked {
+	background-image: var(--lms-switch-thumb-light);
+}
+.form-control[type=file]::file-selector-button, .input-group-text {
+	color: var(--lms-text-primary);
+	background-color: var(--lms-surface-secondary);
+	border-color: var(--lms-control-inactive);
+}
+.form-control[type=file]:hover::file-selector-button { background-color: var(--lms-surface-hover); }
+
+:root :focus-visible, .btn-check:focus-visible + .btn {
+	outline: 2px solid var(--lms-focus-ring);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+	border-color: var(--lms-focus-ring);
+	box-shadow: none;
+}
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--lms-focus-ring); }
+.form-range:focus::-moz-range-thumb { box-shadow: 0 0 0 2px var(--lms-focus-ring); }
+.form-range::-webkit-slider-thumb,
+.form-range::-webkit-slider-thumb:active { background-color: var(--lms-primary); }
+.form-range::-moz-range-thumb,
+.form-range::-moz-range-thumb:active { background-color: var(--lms-primary); }
+.form-range::-webkit-slider-runnable-track {
+	background-color: var(--lms-slider-track);
+	outline: 1px solid var(--lms-control-inactive);
+}
+.form-range::-moz-range-track {
+	background-color: var(--lms-slider-track);
+	outline: 1px solid var(--lms-control-inactive);
+}
+.form-range:disabled::-webkit-slider-thumb { background-color: var(--lms-control-disabled); }
+.form-range:disabled::-moz-range-thumb { background-color: var(--lms-control-disabled); }
+.progress {
+	--bs-progress-bg: var(--lms-slider-track);
+	--bs-progress-bar-bg: var(--lms-primary);
+	--bs-progress-bar-color: var(--lms-on-status);
+	outline: 1px solid var(--lms-control-inactive);
+}
+.spinner-border, .spinner-grow { color: var(--lms-accent-text); }
+.placeholder { background-color: var(--lms-skeleton-base); }
+.placeholder-glow .placeholder { background-color: var(--lms-skeleton-highlight); }
+
+.list-group {
+	--bs-list-group-color: var(--lms-text-primary);
+	--bs-list-group-bg: var(--lms-surface);
+	--bs-list-group-border-color: var(--lms-divider);
+	--bs-list-group-disabled-color: var(--lms-text-disabled);
+	--bs-list-group-action-color: var(--lms-text-primary);
+	--bs-list-group-action-hover-color: var(--lms-text-primary);
+	--bs-list-group-action-hover-bg: var(--lms-surface-hover);
+	--bs-list-group-action-active-bg: var(--lms-surface-pressed);
+	--bs-list-group-active-color: var(--lms-selected-text);
+	--bs-list-group-active-bg: var(--lms-surface-selected);
+	--bs-list-group-active-border-color: var(--lms-activation-edge);
+}
+.badge.Lms-badge-cluster { color: var(--lms-text-primary); background-color: var(--lms-surface-elevated); }
+.badge.Lms-badge-selected { background-color: var(--lms-surface-selected); }
+.toast {
+	--bs-toast-bg: var(--lms-surface-elevated);
+	--bs-toast-color: var(--lms-text-primary);
+	--bs-toast-border-color: var(--lms-border);
+	--bs-toast-header-color: var(--lms-text-secondary);
+	--bs-toast-header-bg: var(--lms-surface-secondary);
+	--bs-toast-header-border-color: var(--lms-divider);
+}
+.Lms-status-success, .alert-success {
+	--lms-status-background: var(--lms-success-surface);
+	--lms-status-text: var(--lms-success-text);
+}
+.Lms-status-info {
+	--lms-status-background: var(--lms-information-surface);
+	--lms-status-text: var(--lms-information-text);
+}
+.Lms-status-warning {
+	--lms-status-background: var(--lms-warning-surface);
+	--lms-status-text: var(--lms-warning-text);
+}
+.Lms-status-error {
+	--lms-status-background: var(--lms-error-surface);
+	--lms-status-text: var(--lms-error-text);
+}
+:is(.Lms-status-success, .Lms-status-info, .Lms-status-warning, .Lms-status-error, .alert-success) {
+	color: var(--lms-status-text);
+	background-color: var(--lms-status-background);
+}
+.alert-success :is(a, .alert-link) { color: var(--lms-success-text); }

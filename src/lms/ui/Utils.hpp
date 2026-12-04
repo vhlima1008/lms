@@ -69,7 +69,7 @@ namespace lms::ui::utils
     std::unique_ptr<Wt::WAnchor> createReleaseAnchor(const db::Release& release, bool setText = true);
     std::unique_ptr<Wt::WAnchor> createTrackListAnchor(const db::TrackList& trackList, bool setText = true);
 
-    std::unique_ptr<Wt::WContainerWidget> createArtistAnchorList(const std::vector<db::Artist>& artists, std::string_view cssAnchorClass = "link-success");
+    std::unique_ptr<Wt::WContainerWidget> createArtistAnchorList(const std::vector<db::Artist>& artists, std::string_view cssAnchorClass = "Lms-metadata");
 
     struct ArtistDisplayInfo
     {
@@ -84,9 +84,9 @@ namespace lms::ui::utils
     ArtistDisplayInfo computeArtistDisplayInfo(const db::Release& release);
     ArtistDisplayInfo computeArtistDisplayInfo(const db::Track& track, db::TrackArtistLinkType linkType);
 
-    std::unique_ptr<Wt::WContainerWidget> createArtistsAnchors(const ArtistDisplayInfo& artistDisplayInfo, std::string_view cssAnchorClass = "link-success");
-    std::unique_ptr<Wt::WContainerWidget> createArtistsAnchors(const db::Track& track, db::TrackArtistLinkType linkType, std::string_view cssAnchorClass = "link-success");
-    std::unique_ptr<Wt::WContainerWidget> createArtistsAnchors(const db::Release& release, std::string_view cssAnchorClass = "link-success");
+    std::unique_ptr<Wt::WContainerWidget> createArtistsAnchors(const ArtistDisplayInfo& artistDisplayInfo, std::string_view cssAnchorClass = "Lms-metadata");
+    std::unique_ptr<Wt::WContainerWidget> createArtistsAnchors(const db::Track& track, db::TrackArtistLinkType linkType, std::string_view cssAnchorClass = "Lms-metadata");
+    std::unique_ptr<Wt::WContainerWidget> createArtistsAnchors(const db::Release& release, std::string_view cssAnchorClass = "Lms-metadata");
 
     std::map<Wt::WString, std::vector<db::Artist>> getArtistsByRole(const db::Track& track, core::EnumSet<db::TrackArtistLinkType> artistLinkTypes = {});
     std::map<Wt::WString, std::vector<db::Artist>> getTrackArtistsByRole(const db::Release& release);

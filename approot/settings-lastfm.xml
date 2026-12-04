@@ -21,7 +21,7 @@
 	<div class="card mt-3">
 		<div class="card-header d-flex align-items-center gap-2">
 			${tr:Lms.Settings.lastfm-card-title}
-			${<if-linked>}<span class="badge text-bg-success">${tr:Lms.Settings.lastfm-linked}</span>${</if-linked>}
+			${<if-linked>}<span class="badge Lms-status-success">${tr:Lms.Settings.lastfm-linked}</span>${</if-linked>}
 		</div>
 		<div class="card-body d-flex align-items-center gap-2">
 			${<if-linked>}${unlink-btn class="btn btn-secondary"}${</if-linked>}

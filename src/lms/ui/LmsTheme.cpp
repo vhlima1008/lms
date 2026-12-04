@@ -14,6 +14,7 @@ namespace lms::ui
 
     void LmsTheme::init(Wt::WApplication* app) const
     {
+        app->require("js/color-scheme.js");
         app->require("js/bootstrap.bundle.min.js");
     }
 
@@ -30,7 +31,8 @@ namespace lms::ui
     std::vector<Wt::WLinkedCssStyleSheet> LmsTheme::styleSheets() const
     {
         static const std::vector<Wt::WLinkedCssStyleSheet> files{
-            { "css/bootstrap.solar.min.css" }, // TODO parametrize this
+            { "css/bootstrap.solar.min.css" },
+            { "css/one-ui-colors.css" },
             { "css/lms.css" },
         };
 
