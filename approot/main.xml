@@ -2,23 +2,35 @@
 <messages xmlns:if="Wt.WTemplate.conditions">
 
 <message id="Lms.main.template">
-	${navbar}
-	<main class="container">
-		${contents}
-		${notifications class="toast-container Lms-notification-container p-3"}
-		${modal}
-	</main>
+	<div class="Lms-app-shell">
+		${navbar}
+		<div class="Lms-workspace">
+			<header class="Lms-global-toolbar">
+				<div class="Lms-page-heading-row">
+					<img src="images/one-music-icon.svg" alt="" class="Lms-toolbar-mark" />
+					<h1 class="Lms-page-heading">One Music</h1>
+				</div>
+				<div class="Lms-global-filters">${filters}</div>
+			</header>
+			<main class="Lms-main-content">
+				${contents}
+				${notifications class="toast-container Lms-notification-container p-3"}
+				${modal}
+			</main>
+		</div>
+	</div>
 	${player class="fixed-bottom Lms-player"}
 </message>
 
 <message id="Lms.main.template.navbar">
-	<nav class="navbar navbar-expand-md mb-3">
+	<nav class="navbar navbar-expand-md Lms-sidebar">
 		<div class="container">
+		    <div class="Lms-brand">${title}</div>
 		    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav align-items-md-center me-md-2 mb-2 mb-md-0">
+				<ul class="navbar-nav Lms-primary-nav align-items-md-center me-md-2 mb-2 mb-md-0">
 					<li class="nav-item">
 						${releases class="nav-link"}
 					</li>
@@ -32,14 +44,13 @@
 						${tracklists class="nav-link"}
 					</li>
 				</ul>
-				${filters class="d-flex align-items-center me-auto mb-2 mb-md-0"}
-				<div class="navbar-nav align-items-md-center">
+				<div class="navbar-nav Lms-secondary-nav align-items-md-center">
 				${<if-is-admin>}
 					<li class="nav-item dropdown">
-						<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="${tr:Lms.administration}">
+						<a class="nav-link dropdown-toggle" href="#" id="navbarAdminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="${tr:Lms.administration}">
 							<i class="fa fa-cogs" aria-hidden="true"></i>
 						</a>
-						<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+						<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarAdminDropdown">
 							<li>${media-libraries class="dropdown-item"}</li>
 							<li>${scan-settings class="dropdown-item"}</li>
 							<li>${scanner class="dropdown-item"}</li>
@@ -51,10 +62,10 @@
 					</li>
 				${</if-is-admin>}
 					<li class="nav-item dropdown">
-						<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="${tr:Lms.user}">
+						<a class="nav-link dropdown-toggle" href="#" id="navbarUserDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="${tr:Lms.user}">
 							<i class="fa fa-user" aria-hidden="true"></i>
 						</a>
-						<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+						<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarUserDropdown">
 							<li class="dropdown-header text-break">${username}</li>
 							<li>${settings-ui class="dropdown-item"}</li>
 							<li>${settings-audio class="dropdown-item"}</li>

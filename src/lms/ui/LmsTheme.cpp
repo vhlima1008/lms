@@ -34,6 +34,7 @@ namespace lms::ui
             { "css/bootstrap.solar.min.css" },
             { "css/one-ui-colors.css" },
             { "css/lms.css" },
+            { "css/one-music-layout.css" },
         };
 
         return files;
